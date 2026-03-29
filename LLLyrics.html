@@ -1,0 +1,40 @@
+Python 3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)] on win32
+Enter "help" below or click "Help" above for more information.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LLLyrics - Japanese Song Search</title>
+    <style>
+        body { font-family: 'Helvetica', sans-serif; background: #f4f4f9; text-align: center; padding: 50px; }
+...         h1 { color: #ff4757; font-size: 3rem; }
+...         .search-box { margin-bottom: 30px; }
+...         input { padding: 12px; width: 300px; border-radius: 20px; border: 1px solid #ddd; }
+...         button { padding: 12px 20px; border-radius: 20px; border: none; background: #ff4757; color: white; cursor: pointer; }
+...         .results { list-style: none; padding: 0; width: 50%; margin: 0 auto; text-align: left; }
+...         .result-item { background: white; padding: 15px; margin: 10px 0; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+...         a { text-decoration: none; color: #333; font-weight: bold; }
+...     </style>
+... </head>
+... <body>
+...     <h1>LLLyrics</h1>
+...     <p>Find your favorite Japanese & Anime songs by lyrics</p>
+... 
+...     <div class="search-box">
+...         <form action="/search" method="get">
+...             <input type="text" name="q" placeholder="Enter lyrics here..." value="{{ query or '' }}">
+...             <button type="submit">Search Song Name</button>
+...         </form>
+...     </div>
+... 
+...     {% if results %}
+...         <ul class="results">
+...             {% for song in results %}
+...                 <li class="result-item">
+...                     <a href="/song/{{ song.id }}">{{ song.title }} — {{ song.artist }}</a>
+...                 </li>
+...             {% endfor %}
+...         </ul>
+...     {% elif query %}
+...         <p>No songs found for "{{ query }}".</p>
+...     {% endif %}
+... </body>
